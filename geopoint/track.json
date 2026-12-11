@@ -2,6 +2,8 @@
 
 {% set p_include_force_merge = (include_force_merge | default(build_flavor != "serverless")) %}
 {% set p_include_target_throughput = (include_target_throughput | default(build_flavor != "serverless")) %}
+{% set p_clear_blob_cache = (clear_blob_cache | default(false)) %}
+{% set p_blob_cache_manifest = (blob_cache_manifest | default(none)) %}
 
 {
   "version": 2,

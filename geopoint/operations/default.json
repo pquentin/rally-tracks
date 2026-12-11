@@ -17,6 +17,10 @@
     {
       "name": "polygon-intersects",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "index": "osmgeopoints",
       "body": {
         "size": 10,
@@ -42,16 +46,28 @@
     {
       "name": "polygon-intersects-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Intersects(location, TO_GEOSHAPE(\"POLYGON((-0.1 49.0, 5.0 48.0, 15.0 49.0, 14.0 60.0, -0.1 61.0, -0.1 49.0))\")) | LIMIT 10"
     },
     {
       "name": "polygon-intersects-count-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Intersects(location, TO_GEOSHAPE(\"POLYGON((-0.1 49.0, 5.0 48.0, 15.0 49.0, 14.0 60.0, -0.1 61.0, -0.1 49.0))\")) | STATS count=COUNT(*)"
     },
     {
       "name": "polygon-intersects-count",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "index": "osmgeopoints",
       "body": {
         "size": 0,
@@ -84,6 +100,10 @@
     {
       "name": "polygon-contains",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "index": "osmgeopoints",
       "body": {
         "size": 10,
@@ -110,16 +130,28 @@
     {
       "name": "polygon-contains-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Contains(location, TO_GEOSHAPE(\"POLYGON((-0.1 49.0, 5.0 48.0, 15.0 49.0, 14.0 60.0, -0.1 61.0, -0.1 49.0))\")) | LIMIT 10"
     },
     {
       "name": "polygon-contains-count-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Contains(location, TO_GEOSHAPE(\"POLYGON((-0.1 49.0, 5.0 48.0, 15.0 49.0, 14.0 60.0, -0.1 61.0, -0.1 49.0))\")) | STATS count=COUNT(*)"
     },
     {
       "name": "polygon-contains-count",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "index": "osmgeopoints",
       "body": {
         "size": 0,
@@ -153,6 +185,10 @@
     {
       "name": "polygon-disjoint",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "index": "osmgeopoints",
       "body": {
         "size": 10,
@@ -179,16 +215,28 @@
     {
       "name": "polygon-disjoint-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Disjoint(location, TO_GEOSHAPE(\"POLYGON((-0.1 49.0, 5.0 48.0, 15.0 49.0, 14.0 60.0, -0.1 61.0, -0.1 49.0))\")) | LIMIT 10"
     },
     {
       "name": "polygon-disjoint-count-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Disjoint(location, TO_GEOSHAPE(\"POLYGON((-0.1 49.0, 5.0 48.0, 15.0 49.0, 14.0 60.0, -0.1 61.0, -0.1 49.0))\")) | STATS count=COUNT(*)"
     },
     {
       "name": "polygon-disjoint-count",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "index": "osmgeopoints",
       "body": {
         "size": 0,
@@ -222,6 +270,10 @@
     {
       "name": "polygon-within",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "index": "osmgeopoints",
       "body": {
         "size": 10,
@@ -248,16 +300,28 @@
     {
       "name": "polygon-within-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Within(location, TO_GEOSHAPE(\"POLYGON((-0.1 49.0, 5.0 48.0, 15.0 49.0, 14.0 60.0, -0.1 61.0, -0.1 49.0))\")) | LIMIT 10"
     },
     {
       "name": "polygon-within-count-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Within(location, TO_GEOSHAPE(\"POLYGON((-0.1 49.0, 5.0 48.0, 15.0 49.0, 14.0 60.0, -0.1 61.0, -0.1 49.0))\")) | STATS count=COUNT(*)"
     },
     {
       "name": "polygon-within-count",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "index": "osmgeopoints",
       "body": {
         "size": 0,
@@ -291,6 +355,10 @@
     {
       "name": "polygon-centroid",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "index": "osmgeopoints",
       "body": {
         "size": 0,
@@ -323,11 +391,19 @@
     {
       "name": "polygon-centroid-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Intersects(location, TO_GEOSHAPE(\"POLYGON((-0.1 49.0, 5.0 48.0, 15.0 49.0, 14.0 60.0, -0.1 61.0, -0.1 49.0))\")) | STATS centroid=ST_CENTROID_AGG(location)"
     },
     {
       "name": "centroid",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "index": "osmgeopoints",
       "body": {
         "size": 0,
@@ -343,16 +419,28 @@
     {
       "name": "centroid-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | STATS centroid=ST_CENTROID_AGG(location)"
     },
     {
       "name": "centroid-to_geopoint-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | STATS centroid=ST_CENTROID_AGG(TO_GEOPOINT(location))"
     },
     {
       "name": "bbox-intersects",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "index": "osmgeopoints",
       "body": {
         "query": {
@@ -368,11 +456,19 @@
     {
       "name": "bbox-intersects-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Intersects(location, TO_GEOSHAPE(\"BBOX(-0.1, 15.0, 61.0, 48.0)\")) | LIMIT 10"
     },
     {
       "name": "distanceFilter",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "geo_distance": {
@@ -385,11 +481,19 @@
     {
       "name": "distanceFilter-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) <= 400000 | LIMIT 10"
     },
     {
       "name": "distanceFilterEQ",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "size": 10,
         "query": {
@@ -419,11 +523,19 @@
     {
       "name": "distanceFilterEQ-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) == 73204.77053637545 | LIMIT 10"
     },
     {
       "name": "distanceFilterGTE",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "size": 10,
         "query": {
@@ -439,11 +551,19 @@
     {
       "name": "distanceFilterGTE-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) >= 400000 | LIMIT 10"
     },
     {
       "name": "distanceFilter10kGTE",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "size": 10000,
         "query": {
@@ -459,11 +579,19 @@
     {
       "name": "distanceFilter10kGTE-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) >= 400000 | LIMIT 10000"
     },
     {
       "name": "distanceFilterCount100",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "geo_distance": {
@@ -483,11 +611,19 @@
     {
       "name": "distanceFilterCount100-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) <= 100000 | STATS count=COUNT(*)"
     },
     {
       "name": "distanceFilterCount100x200",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "bool": {
@@ -523,11 +659,19 @@
     {
       "name": "distanceFilterCount100x200-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) >= 100000 AND ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) <= 200000 | STATS count=COUNT(*)"
     },
     {
       "name": "distanceFilterCount200",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "geo_distance": {
@@ -547,11 +691,19 @@
     {
       "name": "distanceFilterCount200-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) <= 200000 | STATS count=COUNT(*)"
     },
     {
       "name": "distanceFilterCount200x300",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "bool": {
@@ -587,6 +739,10 @@
     {
       "name": "distanceFilterCount200x300-alt",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "bool": {
@@ -628,16 +784,28 @@
     {
       "name": "distanceFilterCount200x300-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) >= 200000 AND ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) <= 300000 | STATS count=COUNT(*)"
     },
     {
       "name": "distanceFilterCount200x300-esql-evals",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | EVAL point=TO_GEOPOINT(\"POINT(7.0 55.0)\") | EVAL distance=ST_Distance(location, point) | WHERE distance >= 200000 AND distance <= 300000 | STATS count=COUNT(*)"
     },
     {
       "name": "distanceFilterCount300",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "geo_distance": {
@@ -657,11 +825,19 @@
     {
       "name": "distanceFilterCount300-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) <= 300000 | STATS count=COUNT(*)"
     },
     {
       "name": "distanceFilterCount300x400",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "bool": {
@@ -697,11 +873,19 @@
     {
       "name": "distanceFilterCount300x400-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) >= 300000 AND ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) <= 400000 | STATS count=COUNT(*)"
     },
     {
       "name": "distanceSort",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "sort" : [
           {
@@ -720,16 +904,28 @@
     {
       "name": "distanceSort-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | EVAL distance = ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) | SORT distance ASC | LIMIT 10"
     },
     {
       "name": "distanceSort-esql-partial",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | EVAL distance = ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")), loc = location::string | SORT distance ASC, loc ASC | LIMIT 10"
     },
     {
       "name": "distanceFilterSort",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "geo_distance": {
@@ -754,16 +950,28 @@
     {
       "name": "distanceFilterSort-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints  | EVAL distance = ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")) | WHERE distance <= 400000 | SORT distance ASC | LIMIT 10"
     },
     {
       "name": "distanceFilterSort-esql-partial",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints  | EVAL distance = ST_Distance(location, TO_GEOPOINT(\"POINT(7.0 55.0)\")), loc = location::string | WHERE distance <= 400000 | SORT distance ASC, loc ASC | LIMIT 10"
     },
     {
       "name": "distanceRange",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "match_all": {}
@@ -800,6 +1008,10 @@
     {
       "name": "distanceFilterRange",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "geo_distance": {
@@ -839,6 +1051,10 @@
     {
       "name": "geoGrid_geohash",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "size": 10,
         "query": {
@@ -853,11 +1069,19 @@
     {
       "name": "geoGrid_geohash-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_GEOHASH(location, 2) == TO_GEOHASH(\"u0\") | LIMIT 10"
     },
     {
       "name": "geoGrid_geotile",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "size": 10,
         "query": {
@@ -872,11 +1096,19 @@
     {
       "name": "geoGrid_geotile-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_GEOTILE(location, 6) == TO_GEOTILE(\"6/32/22\") | LIMIT 10"
     },
     {
       "name": "geoGrid_geohex",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "size": 10,
         "query": {
@@ -891,11 +1123,19 @@
     {
       "name": "geoGrid_geohex-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_GEOHEX(location, 1) == TO_GEOHEX(\"811fbffffffffff\") | LIMIT 10"
     },
     {
       "name": "geoGrid_sort_geohash",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "size": 10,
         "_source": false,
@@ -921,11 +1161,19 @@
     {
       "name": "geoGrid_sort_geohash-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | EVAL grid = ST_GEOHASH(location, 5)::long | SORT grid ASC | KEEP grid, location | LIMIT 10"
     },
     {
       "name": "geoGrid_sort_geohash-nolocation",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "size": 10,
         "_source": false,
@@ -951,11 +1199,19 @@
     {
       "name": "geoGrid_sort_geohash-esql-nolocation",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | EVAL grid = ST_GEOHASH(location, 5)::long | SORT grid ASC | KEEP grid | LIMIT 10"
     },
     {
       "name": "geoGrid_sort_geotile",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "size": 10,
         "_source": false,
@@ -981,11 +1237,19 @@
     {
       "name": "geoGrid_sort_geotile-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | EVAL grid = ST_GEOTILE(location, 5)::long | SORT grid ASC | KEEP grid, location | LIMIT 10"
     },
     {
       "name": "geoGrid_sort_geotile-nolocation",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "size": 10,
         "_source": false,
@@ -1011,11 +1275,19 @@
     {
       "name": "geoGrid_sort_geotile-esql-nolocation",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | EVAL grid = ST_GEOTILE(location, 5)::long | SORT grid ASC | KEEP grid | LIMIT 10"
     },
     {
       "name": "geoGrid_sort_geohex",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "size": 10,
         "_source": false,
@@ -1041,11 +1313,19 @@
     {
       "name": "geoGrid_sort_geohex-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | EVAL grid = ST_GEOHEX(location, 5)::long | SORT grid ASC | KEEP grid, location | LIMIT 10"
     },
     {
       "name": "geoGrid_sort_geohex-nolocation",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "size": 10,
         "_source": false,
@@ -1071,11 +1351,19 @@
     {
       "name": "geoGrid_sort_geohex-esql-nolocation",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | EVAL grid = ST_GEOHEX(location, 5)::long | SORT grid ASC | KEEP grid | LIMIT 10"
     },
     {
       "name": "geoGrid_aggs_geohash",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "geo_bounding_box": {
@@ -1103,11 +1391,19 @@
     {
       "name": "geoGrid_aggs_geohash-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Intersects(location, TO_GEOSHAPE(\"BBOX(2.20, 2.40, 48.95, 48.75)\")) | EVAL geohash = ST_GEOHASH(location, 5, TO_GEOSHAPE(\"BBOX(2.20, 2.40, 48.95, 48.75)\")) | STATS count = COUNT(*) BY geohash"
     },
     {
       "name": "geoGrid_aggs_geotile",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "geo_bounding_box": {
@@ -1135,11 +1431,19 @@
     {
       "name": "geoGrid_aggs_geotile-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Intersects(location, TO_GEOSHAPE(\"BBOX(2.20, 2.40, 48.95, 48.75)\")) | EVAL geotile = ST_GEOTILE(location, 13, TO_GEOSHAPE(\"BBOX(2.20, 2.40, 48.95, 48.75)\")) | STATS count = COUNT(*) BY geotile"
     },
     {
       "name": "geoGrid_aggs_geohex",
       "operation-type": "search",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "body": {
         "query": {
           "geo_bounding_box": {
@@ -1167,20 +1471,36 @@
     {
       "name": "geoGrid_aggs_geohex-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | WHERE ST_Intersects(location, TO_GEOSHAPE(\"BBOX(2.20, 2.40, 48.95, 48.75)\")) | EVAL geohex = ST_GEOHEX(location, 6, TO_GEOSHAPE(\"BBOX(2.20, 2.40, 48.95, 48.75)\")) | STATS count = COUNT(*) BY geohex"
     },
     {
       "name": "st-geometrytype-stats-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | EVAL geometry_type = ST_GEOMETRYTYPE(location) | STATS count = COUNT(*) BY geometry_type"
     },
     {
       "name": "st-dimension-stats-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | EVAL dimension = ST_DIMENSION(location) | STATS count = COUNT(*) BY dimension"
     },
     {
       "name": "st-isempty-stats-esql",
       "operation-type": "esql",
+      "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+      {%- if p_blob_cache_manifest %}
+      "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
+      {%- endif %}
       "query": "FROM osmgeopoints | EVAL is_empty = ST_ISEMPTY(location) | STATS count = COUNT(*) BY is_empty"
     }

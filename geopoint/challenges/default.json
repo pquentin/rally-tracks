@@ -79,6 +79,16 @@
           "tags": ["setup"]
         },
         {%- endif -%}{# serverless-post-ingest-sleep-marker-end #}
+        {%- if p_blob_cache_manifest %}
+        {
+          "name": "capture-blob-cache-manifest",
+          "operation": {
+            "operation-type": "capture-blob-cache-manifest",
+            "manifest-name": {{ p_blob_cache_manifest | tojson }}
+          },
+          "tags": ["setup"]
+        },
+        {%- endif %}
         {
           "operation": "polygon-intersects",
           "warmup-iterations": 200,

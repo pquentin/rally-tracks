@@ -36,6 +36,8 @@ This track allows to overwrite the following parameters with Rally 0.8.0+ using 
 * `include_non_serverless_index_settings` (default: true for non-serverless clusters, false for serverless clusters): Whether to include non-serverless index settings.
 * `include_force_merge` (default: true for non-serverless clusters, false for serverless clusters): Whether to include force merge operation.
 * `include_target_throughput` (default: true for non-serverless clusters, false for serverless clusters): Whether to apply target throughput.
+* `clear_blob_cache` (default: `false`) - When benchmarking Serverless, clears the blob cache before every search and ES|QL query so each request is a cold run. The clear request is excluded from the measured time. Ignored on non-serverless clusters.
+* `blob_cache_manifest` (default: unset) - When benchmarking Serverless, captures a blob cache manifest under this name after ingest (and after the post-ingest sleep, if any) in the `append-no-conflicts` challenge, and reinstates it before every search and ES|QL query, so each request starts from the same cache state. The reinstate request is excluded from the measured time. Requires Rally with blob cache manifest support (elastic/rally#2278) and operator privileges. Ignored on non-serverless clusters.
 
 ### License
 
